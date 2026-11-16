@@ -3,7 +3,7 @@
 var fromLangsSelector = document.querySelector('#from-langs-selector');
 var toLangsSelector = document.querySelector('#to-langs-selector');
 
-var specialSymbolsDiv = document.querySelector('#symbols-div');
+var symbolsDivs = document.querySelectorAll('.special-syms');
 
 var inputTextArea = document.querySelector('#input-text');
 var outputTextArea = document.querySelector('#output-text');
@@ -49,14 +49,22 @@ function showHideSpecialSymbols(selectorNumber) {
         val2 = selector.value;
     }
 
-    var visibility = '';
+    for (var symbolsDiv of symbolsDivs)
+        symbolsDiv.style.display = 'none';
 
-    if (val1 === 'Немецкий' || val2 === 'Немецкий')
-        visibility = 'visible';
-    else
-        visibility = 'hidden';
+    for (var val of [val1, val2]) {
+        var currentLangCode = langCodeMap[val];
 
-    specialSymbolsDiv.style.visibility = visibility;
+        if (currentLangCode === undefined)
+            continue;
+
+        for (var symbolsDiv of symbolsDivs) {
+            if (symbolsDiv.id === currentLangCode) {
+                symbolsDiv.style.display = 'flex';
+                break;
+            }
+        }
+    }
 }
 
 function prepareToSayWord(isFromWord) {

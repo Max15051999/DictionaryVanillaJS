@@ -1,4 +1,4 @@
-#symbols-div {
+.special-syms {
     width: 40%;
     margin-left: 30%;
     display: flex; /* Делаем контейнер flex-контейнером */

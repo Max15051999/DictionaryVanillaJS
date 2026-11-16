@@ -183,14 +183,15 @@ function setTitle() {
 
     document.querySelector('h1').innerText = `${dictName} (${dictWords.length} ${chooseRightEnding(wordBase, possibleEnds, dictWords.length)})`;
 
-    if (dictLang !== 'Английский') {
-        var currentLangCode = langCodeMap[dictLang];
+    var currentLangCode = langCodeMap[dictLang];
 
-        for (var symbolsDiv of symbolsDivs) {
-            if (symbolsDiv.id === currentLangCode) {
-                symbolsDiv.style.display = 'flex';
-                break;
-            }
+    if (currentLangCode === undefined)
+        return;
+
+    for (var symbolsDiv of symbolsDivs) {
+        if (symbolsDiv.id === currentLangCode) {
+            symbolsDiv.style.display = 'flex';
+            break;
         }
     }
 }

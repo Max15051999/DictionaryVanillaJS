@@ -9,7 +9,7 @@ var originalWordInput = document.querySelector('#original-word-input');
 var translateWordInput = document.querySelector('#translate-word-input');
 var transcriptionInput = document.querySelector('#transcription-input');
 
-var symbolsDiv = document.querySelector('#symbols-div');
+var symbolsDivs = document.querySelectorAll('.special-syms');
 
 var GISTWords = [];
 
@@ -239,14 +239,23 @@ function addChangeWordToGIST(changedWord) {
 }
 
 function showHideSpecialSymbols(lang) {
-    var visibility = '';
 
-    if (lang !== 'Немецком')
-        visibility = 'hidden';
-    else
-        visibility = 'visible';
+    for (var symbolsDiv of symbolsDivs)
+        symbolsDiv.style.display = 'none';
 
-    symbolsDiv.style.visibility = visibility;
+    lang = lang.replace(/ом$/, 'ий');
+
+    var currentLangCode = langCodeMap[lang];
+
+    if (currentLangCode === undefined)
+        return;
+
+    for (var symbolsDiv of symbolsDivs) {
+        if (symbolsDiv.id === currentLangCode) {
+            symbolsDiv.style.display = 'flex';
+            break;
+        }
+    }
 }
 
 function addSpecialSymbolToInput(specialSymbol) {

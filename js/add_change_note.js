@@ -9,7 +9,7 @@ var backBtn = document.querySelector('#back-btn');
 
 var previousUrl = sessionStorage.getItem('prevPage');
 
-var symbolsDiv = document.querySelector('#symbols-div');
+var symbolsDivs = document.querySelectorAll('.special-syms');
 
 var GISTNotes = [];
 
@@ -190,14 +190,21 @@ function addChangeNoteToGIST(changedNote) {
 }
 
 function showHideSpecialSymbols(lang) {
-    var visibility = '';
 
-    if (lang !== 'Немецком')
-        visibility = 'hidden';
-    else
-        visibility = 'visible';
+    for (var symbolsDiv of symbolsDivs)
+        symbolsDiv.style.display = 'none';
 
-    symbolsDiv.style.visibility = visibility;
+    lang = lang.replace(/ом$/, 'ий');
+
+    if (currentLangCode === undefined)
+        return;
+
+    for (var symbolsDiv of symbolsDivs) {
+        if (symbolsDiv.id === currentLangCode) {
+            symbolsDiv.style.display = 'flex';
+            break;
+        }
+    }
 }
 
 function setNote(note) {

@@ -30,7 +30,7 @@ var wordChooseInput = document.querySelector('.word-choose-input');
 var wordChooseCards = document.querySelector('.word-choose-cards');
 var wordChooseVerbs = document.querySelector('.word-choose-verbs');
 
-var symbolsDiv = document.querySelector('#symbols-div');
+var symbolsDivs = document.querySelectorAll('.special-syms');
 
 try {
     gameWords = JSON.parse(localStorage.getItem(isWrongVerbs ? GAME_VERBS_KEY : GAME_WORDS_KEY));
@@ -146,14 +146,25 @@ function readWordCardText(card) {
 }
 
 function showHideSpecialSymbols(lang) {
-    var visibility = '';
 
-    if (lang !== 'Немецком' || withCards || wordOriginalKey === 'original' && !isDictation && !isWrongVerbs)
-        visibility = 'hidden';
-    else
-        visibility = 'visible';
+    for (var symbolsDiv of symbolsDivs)
+        symbolsDiv.style.display = 'none';
 
-    symbolsDiv.style.visibility = visibility;
+    lang = lang.replace(/ом$/, 'ий');
+
+    var currentLangCode = langCodeMap[lang];
+
+    if (currentLangCode === undefined)
+        return;
+
+    if (!(withCards || wordOriginalKey === 'original' && !isDictation && !isWrongVerbs)) {
+            for (var symbolsDiv of symbolsDivs) {
+                if (symbolsDiv.id === currentLangCode) {
+                    symbolsDiv.style.display = 'flex';
+                    break;
+                }
+            }
+    }
 }
 
 function setWordInfo() {
