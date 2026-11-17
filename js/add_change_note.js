@@ -196,6 +196,8 @@ function showHideSpecialSymbols(lang) {
 
     lang = lang.replace(/ом$/, 'ий');
 
+    var currentLangCode = langCodeMap[lang];
+
     if (currentLangCode === undefined)
         return;
 
