@@ -45,6 +45,8 @@ var langCodeMap = {
     'Украинский': 'uk'
 }
 
+var pluralFormKey = 'plural';
+
 var gendersColorsWords = {
     'Немецкий': {
                     'die': 'Red',

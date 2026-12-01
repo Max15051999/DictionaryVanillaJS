@@ -89,7 +89,11 @@ function enabledDisabledBtn(currentWord) {
     var translateWord = translateWordInput.value.trim().toLowerCase();
     var transcription = transcriptionInput.value.trim().toLowerCase();
 
-    addChangeWordBtn.disabled = (originalWord === currentWord['original'].toLowerCase()) &&
+    var wordCheck = currentWord['original'].toLowerCase()
+    if (currentWord[pluralFormKey])
+        wordCheck += ` - ${currentWord[pluralFormKey]}`.toLowerCase();
+
+    addChangeWordBtn.disabled = (originalWord === wordCheck) &&
                                     (translateWord === currentWord['translate'].toLowerCase()) &&
                                     (transcription === currentWord['transcription'].toLowerCase());
 }
@@ -99,6 +103,9 @@ function setWord(word) {
     originalWordInput.value = word['original'];
     translateWordInput.value = word['translate'];
     transcriptionInput.value = word['transcription'];
+
+    if (word[pluralFormKey])
+        originalWordInput.value += ` - ${word[pluralFormKey]}`;
 
     originalWordInput.oninput = () => enabledDisabledBtn(word);
     originalWordInput.onchange = () => enabledDisabledBtn(word);
@@ -146,6 +153,9 @@ function addChangeWordToGIST(changedWord) {
 
             var successMsg = 'Слово успешно добавлено в GIST';
 
+            var originalParts = originalWord.split('-');
+            originalWord = originalParts[0].trim();
+
             if (changedWord === null) {
                 for (var GISTWord of GISTWords) {
                     if ((GISTWord['original'].toLowerCase() === originalWord.toLowerCase()) &&
@@ -166,6 +176,9 @@ function addChangeWordToGIST(changedWord) {
                                     new Date().toISOString().replace('T', ' ').slice(0, 16) :
                                     changedWord['dateToAdd']
             }
+
+            if (originalParts.length > 1)
+                word[pluralFormKey] = setBigFirstLetter(originalParts[1].trim());
 
             if (changedWord === null) {
                 GISTWords.push(word);

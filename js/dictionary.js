@@ -64,22 +64,32 @@ function divWithWordCardsOnClick(event) {
         switch (actionClass) {
             case 'speaker': {
                 if (dictType === 'words') {
+                    var wordForSay = focusedWord['original'];
+
+                    if (focusedWord[pluralFormKey])
+                        wordForSay += ` (${focusedWord[pluralFormKey]})`;
+
                     if (dictLang === 'Английский') {
                         var langAccentSelector = parentElement.querySelector('select');
 
-                        prepareSayWord(focusedWord['original'], langAccentSelector);
+                        prepareSayWord(wordForSay, langAccentSelector);
                     } else {
-                        sayWord(focusedWord['original'], langCodeMap[dictLang]);
+                        sayWord(wordForSay, langCodeMap[dictLang]);
                     }
                 }
                 break;
             }
             case 'word': {
                 if (dictType === 'words') {
-                    if (t.innerText.toLowerCase() === focusedWord['original'].toLowerCase())
+                    var origin = focusedWord['original'];
+
+                    if (focusedWord[pluralFormKey])
+                        origin += ` (${focusedWord[pluralFormKey]})`;
+
+                    if (t.innerText.toLowerCase() === origin.toLowerCase())
                         t.innerText = setBigFirstLetter(focusedWord['translate']);
                     else
-                        t.innerText = setBigFirstLetter(focusedWord['original']);
+                        t.innerText = setBigFirstLetter(origin);
                 }
                 break;
             }
@@ -207,7 +217,6 @@ function setWords(words, startWordIndex, isExist) {
     words.forEach(dictWord => {
         let wordCard = null;
         var sayWordImg = null;
-        var sayWordImgFunc = null;
         let langAccentSelector = null;
         var originalWordTag = null;
         var transcriptionTag = null;
@@ -226,12 +235,13 @@ function setWords(words, startWordIndex, isExist) {
             if (dictType === 'words') {
                 sayWordImg = imgTags[0];
 
-                if (dictLang === 'Английский') {
+                var wordForSay = dictWord['original'];
+
+                if (dictWord[pluralFormKey])
+                    wordForSay += ` (${dictWord[pluralFormKey]})`;
+
+                if (dictLang === 'Английский')
                     langAccentSelector = wordCard.querySelector('select');
-                    sayWordImgFunc = () => prepareSayWord(dictWord['original'], langAccentSelector);
-                } else {
-                    sayWordImgFunc = () => sayWord(dictWord['original'], langCodeMap[dictLang]);
-                }
 
                 transcriptionTag = h4Tags[0];
             }
@@ -257,6 +267,11 @@ function setWords(words, startWordIndex, isExist) {
                 sayWordImg.style.height = imgHeight;
                 sayWordImg.style.marginTop = '5%';
 
+                var wordForSay = dictWord['original'];
+
+                if (dictWord[pluralFormKey])
+                    wordForSay += ` (${dictWord[pluralFormKey]})`;
+
                 if (dictLang === 'Английский') {
                     langAccentSelector = document.createElement('select');
 
@@ -265,10 +280,6 @@ function setWords(words, startWordIndex, isExist) {
 
                     wordCard.appendChild(langAccentSelector);
                     wordCard.appendChild(document.createElement('br'));
-
-                    sayWordImgFunc = () => prepareSayWord(dictWord['original'], langAccentSelector);
-                } else {
-                    sayWordImgFunc = () => sayWord(dictWord['original'], langCodeMap[dictLang]);
                 }
             }
 
@@ -333,8 +344,12 @@ function setWords(words, startWordIndex, isExist) {
 
         originalWordTag.innerText = setBigFirstLetter(dictWord[dictType === 'words' ? 'original' : 'name']);
 
-        if (dictType === 'words')
+        if (dictType === 'words') {
+            if (dictWord[pluralFormKey])
+                originalWordTag.innerText += ` (${setBigFirstLetter(dictWord[pluralFormKey])})`;
+
             transcriptionTag.innerText = dictWord['transcription'];
+        }
 
         dateTag.innerText = dictWord['dateToAdd'];
 
@@ -347,6 +362,7 @@ function prepareSayWord(word, selector) {
 }
 
 function sayWord(word, lang, rate=1) {
+    console.log(word);
     try {
         var sp = new SpeechSynthesisUtterance();
         sp.lang = lang.toLowerCase();
