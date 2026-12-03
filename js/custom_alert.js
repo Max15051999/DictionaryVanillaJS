@@ -107,7 +107,7 @@ else
 if (totalWords < 4)
     wordCardsBtn.disabled = true;
 
-if (isWrongVerbs) {
+if (isWrongVerbs || isPlural) {
     for (var settingDiv of document.querySelectorAll('.settings'))
         settingDiv.style.display = 'none';
 }

@@ -66,8 +66,8 @@ function divWithWordCardsOnClick(event) {
                 if (dictType === 'words') {
                     var wordForSay = focusedWord['original'];
 
-                    if (focusedWord[pluralFormKey])
-                        wordForSay += ` (${focusedWord[pluralFormKey]})`;
+                    if (focusedWord[PLURAL_FORM_KEY])
+                        wordForSay += ` (${focusedWord[PLURAL_FORM_KEY]})`;
 
                     if (dictLang === 'Английский') {
                         var langAccentSelector = parentElement.querySelector('select');
@@ -83,8 +83,8 @@ function divWithWordCardsOnClick(event) {
                 if (dictType === 'words') {
                     var origin = focusedWord['original'];
 
-                    if (focusedWord[pluralFormKey])
-                        origin += ` (${focusedWord[pluralFormKey]})`;
+                    if (focusedWord[PLURAL_FORM_KEY])
+                        origin += ` (${focusedWord[PLURAL_FORM_KEY]})`;
 
                     if (t.innerText.toLowerCase() === origin.toLowerCase())
                         t.innerText = setBigFirstLetter(focusedWord['translate']);
@@ -237,8 +237,8 @@ function setWords(words, startWordIndex, isExist) {
 
                 var wordForSay = dictWord['original'];
 
-                if (dictWord[pluralFormKey])
-                    wordForSay += ` (${dictWord[pluralFormKey]})`;
+                if (dictWord[PLURAL_FORM_KEY])
+                    wordForSay += ` (${dictWord[PLURAL_FORM_KEY]})`;
 
                 if (dictLang === 'Английский')
                     langAccentSelector = wordCard.querySelector('select');
@@ -269,8 +269,8 @@ function setWords(words, startWordIndex, isExist) {
 
                 var wordForSay = dictWord['original'];
 
-                if (dictWord[pluralFormKey])
-                    wordForSay += ` (${dictWord[pluralFormKey]})`;
+                if (dictWord[PLURAL_FORM_KEY])
+                    wordForSay += ` (${dictWord[PLURAL_FORM_KEY]})`;
 
                 if (dictLang === 'Английский') {
                     langAccentSelector = document.createElement('select');
@@ -345,8 +345,8 @@ function setWords(words, startWordIndex, isExist) {
         originalWordTag.innerText = setBigFirstLetter(dictWord[dictType === 'words' ? 'original' : 'name']);
 
         if (dictType === 'words') {
-            if (dictWord[pluralFormKey])
-                originalWordTag.innerText += ` (${setBigFirstLetter(dictWord[pluralFormKey])})`;
+            if (dictWord[PLURAL_FORM_KEY])
+                originalWordTag.innerText += ` (${setBigFirstLetter(dictWord[PLURAL_FORM_KEY])})`;
 
             transcriptionTag.innerText = dictWord['transcription'];
         }

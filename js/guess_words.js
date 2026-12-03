@@ -65,13 +65,30 @@ function onChangeTotalWords(widget) {
     }
 }
 
-function startGame(isDictation, isWrongVerbs = false) {
+function startGame(isDictation, isWrongVerbs = false, isPlural = false) {
     localStorage.setItem(IS_WRONG_VERBS, isWrongVerbs ? '1' : '0');
+    localStorage.setItem(PLURAL_FORM_KEY, isPlural ? '1' : '0');
+    localStorage.setItem(IS_DICTATION_WORDS, isDictation ? '1' : '0');
 
     if (!isWrongVerbs) {
+        if (isPlural) {
+            var pluralNouns = dictWords.filter(word => word[PLURAL_FORM_KEY]);
+
+            if (pluralNouns.length === 0) {
+                alert('В Вашем словаре нет существительных со множественным числом');
+                return;
+            }
+
+            localStorage.setItem(GAME_WORDS_KEY, JSON.stringify(pluralNouns));
+            localStorage.setItem(PRIMARY_GAME_LANG, 'foreign');
+            localStorage.setItem(IS_GAME_WITH_CARDS, '0');
+
+            window.location.href = 'words_game.html';
+            return;
+        }
+
         var total = +totalWordsInput.value;
         var withCards = wordCardsBtn.checked ? '1' : '0';
-        var dictation = isDictation ? '1' : '0';
 
         if (total <= 0 || total > wordsLen) {
             alert('Задано неверное количество слов');
@@ -115,7 +132,6 @@ function startGame(isDictation, isWrongVerbs = false) {
 
         localStorage.setItem(PRIMARY_GAME_LANG, primaryGameLang);
         localStorage.setItem(GAME_WORDS_KEY, JSON.stringify(gameWords));
-        localStorage.setItem(IS_DICTATION_WORDS, dictation);
         localStorage.setItem(IS_GAME_WITH_CARDS, withCards);
     } else {
 
@@ -141,7 +157,6 @@ function startGame(isDictation, isWrongVerbs = false) {
                 wrongVerbs.splice(0, 1);
 
                 localStorage.setItem(GAME_VERBS_KEY, JSON.stringify(wrongVerbs));
-                localStorage.setItem(IS_DICTATION_WORDS, '0');
                 localStorage.setItem(IS_GAME_WITH_CARDS, '0');
 
                 window.location.href = 'words_game.html';

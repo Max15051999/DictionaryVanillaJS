@@ -21,7 +21,7 @@ var GIST_TOKEN_NAME = 'gist_token';
 
 var LOCAL_STORAGE_GIST_WORDS_KEY = 'gist_words';
 var LOCAL_STORAGE_GIST_NOTES_KEY = 'gist_notes';
-
+var PLURAL_FORM_KEY = 'plural';
 var GAME_WORDS_KEY = 'game_words';
 var GAME_VERBS_KEY = 'game_verbs';
 var GAME_VERBS_COLUMNS_KEY = 'game_verbs_columns';
@@ -44,8 +44,6 @@ var langCodeMap = {
     'Немецкий' : 'de',
     'Украинский': 'uk'
 }
-
-var pluralFormKey = 'plural';
 
 var gendersColorsWords = {
     'Немецкий': {

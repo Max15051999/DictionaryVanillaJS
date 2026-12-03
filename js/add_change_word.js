@@ -90,8 +90,8 @@ function enabledDisabledBtn(currentWord) {
     var transcription = transcriptionInput.value.trim().toLowerCase();
 
     var wordCheck = currentWord['original'].toLowerCase()
-    if (currentWord[pluralFormKey])
-        wordCheck += ` - ${currentWord[pluralFormKey]}`.toLowerCase();
+    if (currentWord[PLURAL_FORM_KEY])
+        wordCheck += ` - ${currentWord[PLURAL_FORM_KEY]}`.toLowerCase();
 
     addChangeWordBtn.disabled = (originalWord === wordCheck) &&
                                     (translateWord === currentWord['translate'].toLowerCase()) &&
@@ -104,8 +104,8 @@ function setWord(word) {
     translateWordInput.value = word['translate'];
     transcriptionInput.value = word['transcription'];
 
-    if (word[pluralFormKey])
-        originalWordInput.value += ` - ${word[pluralFormKey]}`;
+    if (word[PLURAL_FORM_KEY])
+        originalWordInput.value += ` - ${word[PLURAL_FORM_KEY]}`;
 
     originalWordInput.oninput = () => enabledDisabledBtn(word);
     originalWordInput.onchange = () => enabledDisabledBtn(word);
@@ -178,7 +178,7 @@ function addChangeWordToGIST(changedWord) {
             }
 
             if (originalParts.length > 1)
-                word[pluralFormKey] = setBigFirstLetter(originalParts[1].trim());
+                word[PLURAL_FORM_KEY] = setBigFirstLetter(originalParts[1].trim());
 
             if (changedWord === null) {
                 GISTWords.push(word);

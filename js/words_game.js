@@ -7,6 +7,7 @@ var gameWordIndex = 0;
 var withCards = localStorage.getItem(IS_GAME_WITH_CARDS) === '1';
 var isDictation = localStorage.getItem(IS_DICTATION_WORDS) === '1';
 var isWrongVerbs = localStorage.getItem(IS_WRONG_VERBS) === '1';
+var isPlural = localStorage.getItem(PLURAL_FORM_KEY) === '1';
 
 var totalWordsLabel = document.querySelector('#total-words-label');
 
@@ -92,6 +93,8 @@ function setTitle() {
         title = `Под диктовку на ${dictLang}`;
     else if (isWrongVerbs)
         title = `Неправильные глаголы на ${dictLang}`;
+    else if (isPlural)
+        title = `Множественное число на ${dictLang}`;
     else
         title = `Угадай слова на ${dictLang}`;
 
@@ -157,7 +160,7 @@ function showHideSpecialSymbols(lang) {
     if (currentLangCode === undefined)
         return;
 
-    if (!(withCards || wordOriginalKey === 'original' && !isDictation && !isWrongVerbs)) {
+    if (!(withCards || wordOriginalKey === 'original' && !isDictation && !isWrongVerbs && !isPlural)) {
             for (var symbolsDiv of symbolsDivs) {
                 if (symbolsDiv.id === currentLangCode) {
                     symbolsDiv.style.display = 'flex';
@@ -220,7 +223,7 @@ function setWordInfo() {
         if (cashWrongAnswerWords.length === 0 && wrongAnswerCounter > 0)
             cashWrongAnswerWords = [...wrongAnswerWords];
 
-        var title = `Игра в ${isWrongVerbs ? 'неправильные глаголы' : 'слова'} на ${dictLang} окончена`;
+        var title = `Игра в${isWrongVerbs ? ' неправильные глаголы' : !isPlural ? ' слова' : 'о множественное число'} на ${dictLang} окончена`;
 
         var wrongAnswerStr = wrongAnswerCounter > 0 ?
                                                     `<a href="#" style='color: red;' onclick='confirmModal(true);'>Неправильных ответов: ${wrongAnswerCounter}</a>` :
@@ -300,7 +303,7 @@ function checkTranslateWord() {
 
         if (translate !== '') {
             var imgSrc = '';
-            var rightAnswer = currentWord[wordTranslateKey];
+            var rightAnswer = currentWord[!isPlural ? wordTranslateKey : PLURAL_FORM_KEY];
 
             translate = replaceSpecialSyms(translate);
 
